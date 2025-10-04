@@ -1,0 +1,127 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(VolunteerSupportApp());
+
+class VolunteerSupportApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Volunteer Projects Support Platform',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: ProjectsListScreen(),
+    );
+  }
+}
+
+class VolunteerProject {
+  final String title;
+  final String description;
+  final String imageUrl;
+  final String location;
+
+  VolunteerProject({
+    required this.title,
+    required this.description,
+    required this.imageUrl,
+    required this.location,
+  });
+}
+
+class ProjectsListScreen extends StatelessWidget {
+  final List<VolunteerProject> projects = [
+    VolunteerProject(
+      title: 'Animal Shelter Assistance',
+      description: 'Participate in caring for and feeding homeless animals.',
+      imageUrl: 'https://images.unsplash.com/photo-1549924231-f129b911e442',
+      location: 'Moscow',
+    ),
+    VolunteerProject(
+      title: 'Environmental Campaign',
+      description: 'Park cleaning and greening activities.',
+      imageUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb',
+      location: 'Saint Petersburg',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Volunteer Projects'),
+      ),
+      body: ListView.builder(
+        itemCount: projects.length,
+        itemBuilder: (context, index) {
+          final project = projects[index];
+          return Card(
+            margin: EdgeInsets.all(10),
+            child: ListTile(
+              leading: Image.network(
+                project.imageUrl,
+                width: 80,
+                fit: BoxFit.cover,
+              ),
+              title: Text(project.title),
+              subtitle: Text(project.location),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ProjectDetailScreen(project: project),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ProjectDetailScreen extends StatelessWidget {
+  final VolunteerProject project;
+
+  const ProjectDetailScreen({Key? key, required this.project}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(project.title),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.network(project.imageUrl),
+            SizedBox(height: 16),
+            Text(
+              project.title,
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'City: ${project.location}',
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 16),
+            Text(
+              project.description,
+              style: TextStyle(fontSize: 16),
+            ),
+            Spacer(),
+            ElevatedButton(
+              onPressed: () {
+              },
+              child: Text('Support this project'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
